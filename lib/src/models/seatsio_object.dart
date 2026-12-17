@@ -16,6 +16,8 @@ class SeatsioObject {
   final bool? selectable;
   final bool? selected;
   final String? entrance;
+  final String? floor;
+  final String? zone;
   final String? status;
   final Map<String, dynamic>? extraData;
   final Map<String, dynamic>? dataPerEvent;
@@ -57,6 +59,8 @@ class SeatsioObject {
       this.selectable,
       this.selected,
       this.entrance,
+      this.floor,
+      this.zone,
       this.status,
       this.extraData,
       this.dataPerEvent,
@@ -97,6 +101,8 @@ class SeatsioObject {
         selectable: json['selectable'],
         selected: json['selected'],
         entrance: json['entrance'],
+        floor: json['floor'],
+        zone: json['zone'],
         status: json['status'],
         extraData: json['extraData'],
         dataPerEvent: json['dataPerEvent'],
