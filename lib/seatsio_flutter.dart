@@ -12,6 +12,7 @@ export 'src/models/selection_validator.dart';
 export 'src/models/max_selected_objects.dart';
 export 'src/models/object_popover.dart';
 export 'src/models/category_filter.dart';
+export 'src/models/category_key.dart';
 export 'src/models/show_section_contents.dart';
 export 'src/models/session.dart';
 export 'src/models/legend_config.dart';

@@ -80,7 +80,7 @@ class _SmallTheatreRendererMethodsState extends State<SmallTheatreRendererMethod
       'listCategories': () => _chart.currentState?.listCategories().then((categories) {
             print("Categories:");
             for (var category in categories) {
-              print("Category: ${category.key}");
+              print("Category: ${category.key?.value}");
             }
           }),
       'zoomToObjects': () => _chart.currentState?.zoomToObjects(["A-12", "A-10"]),

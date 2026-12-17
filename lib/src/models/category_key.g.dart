@@ -76,12 +76,6 @@ class _$CategoryKey extends CategoryKey {
     _$hash = $jf(_$hash);
     return _$hash;
   }
-
-  @override
-  String toString() {
-    return (newBuiltValueToStringHelper(r'CategoryKey')..add('value', value))
-        .toString();
-  }
 }
 
 class CategoryKeyBuilder implements Builder<CategoryKey, CategoryKeyBuilder> {
