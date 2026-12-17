@@ -52,4 +52,8 @@ void main() {
       expect(readFlag(SeatsioObject.fromJson({name: true})), true);
     });
   });
+
+  test('exposes whether a seat can cause vertigo', () {
+    expect(SeatsioObject.fromJson({'vertigo': true}).vertigo, true);
+  });
 }
