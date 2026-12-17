@@ -31,6 +31,7 @@ class SeatsioObject {
   final String? selectedTicketType;
   final int? seasonStatusOverriddenQuantity;
   final String? displayObjectType;
+  final String? tableType;
   final dynamic pricing;
   final PriceModifier? priceModifier;
   final dynamic parent;
@@ -45,9 +46,6 @@ class SeatsioObject {
   final Map<String, dynamic>? selectionPerTicketType;
   final String? areaType;
   final bool? labelShown;
-
-  // Table
-  final String? tableType;
 
   // Section
   final dynamic sectionCategory;
