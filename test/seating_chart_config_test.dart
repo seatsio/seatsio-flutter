@@ -12,4 +12,10 @@ void main() {
 
     expect(config.toJson(), containsPair('objectWithoutPricingSelectable', false));
   });
+
+  test('passes the legend settings to the renderer as legend', () {
+    final config = aConfig((b) => b.legend.hidePricing = true);
+
+    expect(config.toJson(), containsPair('legend', {'hidePricing': true}));
+  });
 }

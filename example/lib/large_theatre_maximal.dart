@@ -132,7 +132,7 @@ class LargeTheatreMaximal extends StatelessWidget {
           //..loading = "<div style=\"width: 100%; height: 100%; background-color: red;\">Loading...</div>"
             ..showLegend = true
             ..colorScheme = SeatsioColorScheme.dark
-            ..legendConfig.replace(LegendConfig((b) =>
+            ..legend.replace(LegendConfig((b) =>
             b
               ..hideNonSelectableCategories = true
               ..hideUnavailableLegendItem = true

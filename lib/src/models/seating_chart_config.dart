@@ -96,7 +96,7 @@ abstract class SeatingChartConfig implements Built<SeatingChartConfig, SeatingCh
 
   bool? get showLegend;
 
-  LegendConfig? get legendConfig;
+  LegendConfig? get legend;
 
   bool? get showZoomOutButtonOnMobile;
 
@@ -255,7 +255,7 @@ abstract class SeatingChartConfig implements Built<SeatingChartConfig, SeatingCh
       // UI customization
       if (showMinimap != null) "showMinimap": showMinimap,
       if (showLegend != null) "showLegend": showLegend,
-      if (legendConfig != null) "legendConfig": legendConfig!.toJson(),
+      if (legend != null) "legend": legend!.toJson(),
       if (showZoomOutButtonOnMobile != null) "showZoomOutButtonOnMobile": showZoomOutButtonOnMobile,
       if (loading != null) "loading": loading,
       // styling

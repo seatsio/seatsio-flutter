@@ -237,10 +237,10 @@ class _$SeatingChartConfigSerializer
         ..add(
             serializers.serialize(value, specifiedType: const FullType(bool)));
     }
-    value = object.legendConfig;
+    value = object.legend;
     if (value != null) {
       result
-        ..add('legendConfig')
+        ..add('legend')
         ..add(serializers.serialize(value,
             specifiedType: const FullType(LegendConfig)));
     }
@@ -464,8 +464,8 @@ class _$SeatingChartConfigSerializer
           result.showLegend = serializers.deserialize(value,
               specifiedType: const FullType(bool)) as bool?;
           break;
-        case 'legendConfig':
-          result.legendConfig.replace(serializers.deserialize(value,
+        case 'legend':
+          result.legend.replace(serializers.deserialize(value,
               specifiedType: const FullType(LegendConfig))! as LegendConfig);
           break;
         case 'showZoomOutButtonOnMobile':
@@ -584,7 +584,7 @@ class _$SeatingChartConfig extends SeatingChartConfig {
   @override
   final bool? showLegend;
   @override
-  final LegendConfig? legendConfig;
+  final LegendConfig? legend;
   @override
   final bool? showZoomOutButtonOnMobile;
   @override
@@ -694,7 +694,7 @@ class _$SeatingChartConfig extends SeatingChartConfig {
       this.holdOnSelectForGAs,
       this.showMinimap,
       this.showLegend,
-      this.legendConfig,
+      this.legend,
       this.showZoomOutButtonOnMobile,
       this.loading,
       this.colorScheme,
@@ -776,7 +776,7 @@ class _$SeatingChartConfig extends SeatingChartConfig {
         holdOnSelectForGAs == other.holdOnSelectForGAs &&
         showMinimap == other.showMinimap &&
         showLegend == other.showLegend &&
-        legendConfig == other.legendConfig &&
+        legend == other.legend &&
         showZoomOutButtonOnMobile == other.showZoomOutButtonOnMobile &&
         loading == other.loading &&
         colorScheme == other.colorScheme &&
@@ -847,7 +847,7 @@ class _$SeatingChartConfig extends SeatingChartConfig {
     _$hash = $jc(_$hash, holdOnSelectForGAs.hashCode);
     _$hash = $jc(_$hash, showMinimap.hashCode);
     _$hash = $jc(_$hash, showLegend.hashCode);
-    _$hash = $jc(_$hash, legendConfig.hashCode);
+    _$hash = $jc(_$hash, legend.hashCode);
     _$hash = $jc(_$hash, showZoomOutButtonOnMobile.hashCode);
     _$hash = $jc(_$hash, loading.hashCode);
     _$hash = $jc(_$hash, colorScheme.hashCode);
@@ -922,7 +922,7 @@ class _$SeatingChartConfig extends SeatingChartConfig {
           ..add('holdOnSelectForGAs', holdOnSelectForGAs)
           ..add('showMinimap', showMinimap)
           ..add('showLegend', showLegend)
-          ..add('legendConfig', legendConfig)
+          ..add('legend', legend)
           ..add('showZoomOutButtonOnMobile', showZoomOutButtonOnMobile)
           ..add('loading', loading)
           ..add('colorScheme', colorScheme)
@@ -1134,11 +1134,9 @@ class SeatingChartConfigBuilder
   bool? get showLegend => _$this._showLegend;
   set showLegend(bool? showLegend) => _$this._showLegend = showLegend;
 
-  LegendConfigBuilder? _legendConfig;
-  LegendConfigBuilder get legendConfig =>
-      _$this._legendConfig ??= LegendConfigBuilder();
-  set legendConfig(LegendConfigBuilder? legendConfig) =>
-      _$this._legendConfig = legendConfig;
+  LegendConfigBuilder? _legend;
+  LegendConfigBuilder get legend => _$this._legend ??= LegendConfigBuilder();
+  set legend(LegendConfigBuilder? legend) => _$this._legend = legend;
 
   bool? _showZoomOutButtonOnMobile;
   bool? get showZoomOutButtonOnMobile => _$this._showZoomOutButtonOnMobile;
@@ -1358,7 +1356,7 @@ class SeatingChartConfigBuilder
       _holdOnSelectForGAs = $v.holdOnSelectForGAs;
       _showMinimap = $v.showMinimap;
       _showLegend = $v.showLegend;
-      _legendConfig = $v.legendConfig?.toBuilder();
+      _legend = $v.legend?.toBuilder();
       _showZoomOutButtonOnMobile = $v.showZoomOutButtonOnMobile;
       _loading = $v.loading;
       _colorScheme = $v.colorScheme;
@@ -1450,7 +1448,7 @@ class SeatingChartConfigBuilder
             holdOnSelectForGAs: holdOnSelectForGAs,
             showMinimap: showMinimap,
             showLegend: showLegend,
-            legendConfig: _legendConfig?.build(),
+            legend: _legend?.build(),
             showZoomOutButtonOnMobile: showZoomOutButtonOnMobile,
             loading: loading,
             colorScheme: colorScheme,
@@ -1492,8 +1490,8 @@ class SeatingChartConfigBuilder
         _$failedField = 'categoryFilter';
         _categoryFilter?.build();
 
-        _$failedField = 'legendConfig';
-        _legendConfig?.build();
+        _$failedField = 'legend';
+        _legend?.build();
 
         _$failedField = 'colors';
         _colors?.build();
