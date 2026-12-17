@@ -35,4 +35,9 @@ void main() {
     expect(SeatsioCategory(key: CategoryKey.fromInt(1)).toJson(), {'key': 1});
     expect(SeatsioCategory(key: CategoryKey.fromString('VIP')).toJson(), {'key': 'VIP'});
   });
+
+  test('the key of a category can be used to set its price', () {
+    expect(Price.forCategory(category: CategoryKey.fromInt(1), price: 10).toJson(), {'category': 1, 'price': 10});
+    expect(Price.forCategory(category: CategoryKey.fromString('VIP'), price: 10).toJson(), {'category': 'VIP', 'price': 10});
+  });
 }

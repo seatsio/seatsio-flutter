@@ -35,7 +35,9 @@ abstract class CategoryKey implements Built<CategoryKey, CategoryKeyBuilder> {
   }
 
   static CategoryKey from(dynamic key) {
-    if (key is int) {
+    if (key is CategoryKey) {
+      return key;
+    } else if (key is int) {
       return CategoryKey.fromInt(key);
     } else if (key is String) {
       return CategoryKey.fromString(key);
