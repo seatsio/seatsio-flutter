@@ -114,10 +114,10 @@ class _$SeatingChartConfigSerializer
         ..add(
             serializers.serialize(value, specifiedType: const FullType(bool)));
     }
-    value = object.objectsWithoutPricingSelectable;
+    value = object.objectWithoutPricingSelectable;
     if (value != null) {
       result
-        ..add('objectsWithoutPricingSelectable')
+        ..add('objectWithoutPricingSelectable')
         ..add(
             serializers.serialize(value, specifiedType: const FullType(bool)));
     }
@@ -237,10 +237,10 @@ class _$SeatingChartConfigSerializer
         ..add(
             serializers.serialize(value, specifiedType: const FullType(bool)));
     }
-    value = object.legendConfig;
+    value = object.legend;
     if (value != null) {
       result
-        ..add('legendConfig')
+        ..add('legend')
         ..add(serializers.serialize(value,
             specifiedType: const FullType(LegendConfig)));
     }
@@ -379,9 +379,9 @@ class _$SeatingChartConfigSerializer
           result.multiSelectEnabled = serializers.deserialize(value,
               specifiedType: const FullType(bool)) as bool?;
           break;
-        case 'objectsWithoutPricingSelectable':
-          result.objectsWithoutPricingSelectable = serializers
-              .deserialize(value, specifiedType: const FullType(bool)) as bool?;
+        case 'objectWithoutPricingSelectable':
+          result.objectWithoutPricingSelectable = serializers.deserialize(value,
+              specifiedType: const FullType(bool)) as bool?;
           break;
         case 'objectPopover':
           result.objectPopover.replace(serializers.deserialize(value,
@@ -464,8 +464,8 @@ class _$SeatingChartConfigSerializer
           result.showLegend = serializers.deserialize(value,
               specifiedType: const FullType(bool)) as bool?;
           break;
-        case 'legendConfig':
-          result.legendConfig.replace(serializers.deserialize(value,
+        case 'legend':
+          result.legend.replace(serializers.deserialize(value,
               specifiedType: const FullType(LegendConfig))! as LegendConfig);
           break;
         case 'showZoomOutButtonOnMobile':
@@ -536,7 +536,7 @@ class _$SeatingChartConfig extends SeatingChartConfig {
   @override
   final bool? multiSelectEnabled;
   @override
-  final bool? objectsWithoutPricingSelectable;
+  final bool? objectWithoutPricingSelectable;
   @override
   final ObjectPopover? objectPopover;
   @override
@@ -584,7 +584,7 @@ class _$SeatingChartConfig extends SeatingChartConfig {
   @override
   final bool? showLegend;
   @override
-  final LegendConfig? legendConfig;
+  final LegendConfig? legend;
   @override
   final bool? showZoomOutButtonOnMobile;
   @override
@@ -618,7 +618,7 @@ class _$SeatingChartConfig extends SeatingChartConfig {
   @override
   final Function(SeatsioObject object)? onObjectStatusChanged;
   @override
-  final Function(SeatsioObject object)? onObjectBooked;
+  final Function(SeatsioObject object)? onSelectedObjectUnavailable;
   @override
   final Function(HoldToken object)? onSessionInitialized;
   @override
@@ -670,7 +670,7 @@ class _$SeatingChartConfig extends SeatingChartConfig {
       this.maxSelectedObjects,
       this.numberOfPlacesToSelect,
       this.multiSelectEnabled,
-      this.objectsWithoutPricingSelectable,
+      this.objectWithoutPricingSelectable,
       this.objectPopover,
       this.popoverInfo,
       this.showActiveSectionTooltipOnMobile,
@@ -694,7 +694,7 @@ class _$SeatingChartConfig extends SeatingChartConfig {
       this.holdOnSelectForGAs,
       this.showMinimap,
       this.showLegend,
-      this.legendConfig,
+      this.legend,
       this.showZoomOutButtonOnMobile,
       this.loading,
       this.colorScheme,
@@ -710,7 +710,7 @@ class _$SeatingChartConfig extends SeatingChartConfig {
       this.onObjectSelected,
       this.onObjectDeselected,
       this.onObjectStatusChanged,
-      this.onObjectBooked,
+      this.onSelectedObjectUnavailable,
       this.onSessionInitialized,
       this.onHoldCallsInProgress,
       this.onHoldCallsComplete,
@@ -750,8 +750,8 @@ class _$SeatingChartConfig extends SeatingChartConfig {
         maxSelectedObjects == other.maxSelectedObjects &&
         numberOfPlacesToSelect == other.numberOfPlacesToSelect &&
         multiSelectEnabled == other.multiSelectEnabled &&
-        objectsWithoutPricingSelectable ==
-            other.objectsWithoutPricingSelectable &&
+        objectWithoutPricingSelectable ==
+            other.objectWithoutPricingSelectable &&
         objectPopover == other.objectPopover &&
         popoverInfo == other.popoverInfo &&
         showActiveSectionTooltipOnMobile ==
@@ -776,7 +776,7 @@ class _$SeatingChartConfig extends SeatingChartConfig {
         holdOnSelectForGAs == other.holdOnSelectForGAs &&
         showMinimap == other.showMinimap &&
         showLegend == other.showLegend &&
-        legendConfig == other.legendConfig &&
+        legend == other.legend &&
         showZoomOutButtonOnMobile == other.showZoomOutButtonOnMobile &&
         loading == other.loading &&
         colorScheme == other.colorScheme &&
@@ -792,7 +792,7 @@ class _$SeatingChartConfig extends SeatingChartConfig {
         onObjectSelected == other.onObjectSelected &&
         onObjectDeselected == other.onObjectDeselected &&
         onObjectStatusChanged == other.onObjectStatusChanged &&
-        onObjectBooked == other.onObjectBooked &&
+        onSelectedObjectUnavailable == other.onSelectedObjectUnavailable &&
         onSessionInitialized == other.onSessionInitialized &&
         onHoldCallsInProgress == other.onHoldCallsInProgress &&
         onHoldCallsComplete == other.onHoldCallsComplete &&
@@ -823,7 +823,7 @@ class _$SeatingChartConfig extends SeatingChartConfig {
     _$hash = $jc(_$hash, maxSelectedObjects.hashCode);
     _$hash = $jc(_$hash, numberOfPlacesToSelect.hashCode);
     _$hash = $jc(_$hash, multiSelectEnabled.hashCode);
-    _$hash = $jc(_$hash, objectsWithoutPricingSelectable.hashCode);
+    _$hash = $jc(_$hash, objectWithoutPricingSelectable.hashCode);
     _$hash = $jc(_$hash, objectPopover.hashCode);
     _$hash = $jc(_$hash, popoverInfo.hashCode);
     _$hash = $jc(_$hash, showActiveSectionTooltipOnMobile.hashCode);
@@ -847,7 +847,7 @@ class _$SeatingChartConfig extends SeatingChartConfig {
     _$hash = $jc(_$hash, holdOnSelectForGAs.hashCode);
     _$hash = $jc(_$hash, showMinimap.hashCode);
     _$hash = $jc(_$hash, showLegend.hashCode);
-    _$hash = $jc(_$hash, legendConfig.hashCode);
+    _$hash = $jc(_$hash, legend.hashCode);
     _$hash = $jc(_$hash, showZoomOutButtonOnMobile.hashCode);
     _$hash = $jc(_$hash, loading.hashCode);
     _$hash = $jc(_$hash, colorScheme.hashCode);
@@ -863,7 +863,7 @@ class _$SeatingChartConfig extends SeatingChartConfig {
     _$hash = $jc(_$hash, onObjectSelected.hashCode);
     _$hash = $jc(_$hash, onObjectDeselected.hashCode);
     _$hash = $jc(_$hash, onObjectStatusChanged.hashCode);
-    _$hash = $jc(_$hash, onObjectBooked.hashCode);
+    _$hash = $jc(_$hash, onSelectedObjectUnavailable.hashCode);
     _$hash = $jc(_$hash, onSessionInitialized.hashCode);
     _$hash = $jc(_$hash, onHoldCallsInProgress.hashCode);
     _$hash = $jc(_$hash, onHoldCallsComplete.hashCode);
@@ -896,8 +896,8 @@ class _$SeatingChartConfig extends SeatingChartConfig {
           ..add('maxSelectedObjects', maxSelectedObjects)
           ..add('numberOfPlacesToSelect', numberOfPlacesToSelect)
           ..add('multiSelectEnabled', multiSelectEnabled)
-          ..add('objectsWithoutPricingSelectable',
-              objectsWithoutPricingSelectable)
+          ..add(
+              'objectWithoutPricingSelectable', objectWithoutPricingSelectable)
           ..add('objectPopover', objectPopover)
           ..add('popoverInfo', popoverInfo)
           ..add('showActiveSectionTooltipOnMobile',
@@ -922,7 +922,7 @@ class _$SeatingChartConfig extends SeatingChartConfig {
           ..add('holdOnSelectForGAs', holdOnSelectForGAs)
           ..add('showMinimap', showMinimap)
           ..add('showLegend', showLegend)
-          ..add('legendConfig', legendConfig)
+          ..add('legend', legend)
           ..add('showZoomOutButtonOnMobile', showZoomOutButtonOnMobile)
           ..add('loading', loading)
           ..add('colorScheme', colorScheme)
@@ -938,7 +938,7 @@ class _$SeatingChartConfig extends SeatingChartConfig {
           ..add('onObjectSelected', onObjectSelected)
           ..add('onObjectDeselected', onObjectDeselected)
           ..add('onObjectStatusChanged', onObjectStatusChanged)
-          ..add('onObjectBooked', onObjectBooked)
+          ..add('onSelectedObjectUnavailable', onSelectedObjectUnavailable)
           ..add('onSessionInitialized', onSessionInitialized)
           ..add('onHoldCallsInProgress', onHoldCallsInProgress)
           ..add('onHoldCallsComplete', onHoldCallsComplete)
@@ -1019,11 +1019,11 @@ class SeatingChartConfigBuilder
   set multiSelectEnabled(bool? multiSelectEnabled) =>
       _$this._multiSelectEnabled = multiSelectEnabled;
 
-  bool? _objectsWithoutPricingSelectable;
-  bool? get objectsWithoutPricingSelectable =>
-      _$this._objectsWithoutPricingSelectable;
-  set objectsWithoutPricingSelectable(bool? objectsWithoutPricingSelectable) =>
-      _$this._objectsWithoutPricingSelectable = objectsWithoutPricingSelectable;
+  bool? _objectWithoutPricingSelectable;
+  bool? get objectWithoutPricingSelectable =>
+      _$this._objectWithoutPricingSelectable;
+  set objectWithoutPricingSelectable(bool? objectWithoutPricingSelectable) =>
+      _$this._objectWithoutPricingSelectable = objectWithoutPricingSelectable;
 
   ObjectPopoverBuilder? _objectPopover;
   ObjectPopoverBuilder get objectPopover =>
@@ -1134,11 +1134,9 @@ class SeatingChartConfigBuilder
   bool? get showLegend => _$this._showLegend;
   set showLegend(bool? showLegend) => _$this._showLegend = showLegend;
 
-  LegendConfigBuilder? _legendConfig;
-  LegendConfigBuilder get legendConfig =>
-      _$this._legendConfig ??= LegendConfigBuilder();
-  set legendConfig(LegendConfigBuilder? legendConfig) =>
-      _$this._legendConfig = legendConfig;
+  LegendConfigBuilder? _legend;
+  LegendConfigBuilder get legend => _$this._legend ??= LegendConfigBuilder();
+  set legend(LegendConfigBuilder? legend) => _$this._legend = legend;
 
   bool? _showZoomOutButtonOnMobile;
   bool? get showZoomOutButtonOnMobile => _$this._showZoomOutButtonOnMobile;
@@ -1224,10 +1222,12 @@ class SeatingChartConfigBuilder
           Function(SeatsioObject object)? onObjectStatusChanged) =>
       _$this._onObjectStatusChanged = onObjectStatusChanged;
 
-  Function(SeatsioObject object)? _onObjectBooked;
-  Function(SeatsioObject object)? get onObjectBooked => _$this._onObjectBooked;
-  set onObjectBooked(Function(SeatsioObject object)? onObjectBooked) =>
-      _$this._onObjectBooked = onObjectBooked;
+  Function(SeatsioObject object)? _onSelectedObjectUnavailable;
+  Function(SeatsioObject object)? get onSelectedObjectUnavailable =>
+      _$this._onSelectedObjectUnavailable;
+  set onSelectedObjectUnavailable(
+          Function(SeatsioObject object)? onSelectedObjectUnavailable) =>
+      _$this._onSelectedObjectUnavailable = onSelectedObjectUnavailable;
 
   Function(HoldToken object)? _onSessionInitialized;
   Function(HoldToken object)? get onSessionInitialized =>
@@ -1334,7 +1334,7 @@ class SeatingChartConfigBuilder
       _maxSelectedObjects = $v.maxSelectedObjects;
       _numberOfPlacesToSelect = $v.numberOfPlacesToSelect;
       _multiSelectEnabled = $v.multiSelectEnabled;
-      _objectsWithoutPricingSelectable = $v.objectsWithoutPricingSelectable;
+      _objectWithoutPricingSelectable = $v.objectWithoutPricingSelectable;
       _objectPopover = $v.objectPopover?.toBuilder();
       _popoverInfo = $v.popoverInfo;
       _showActiveSectionTooltipOnMobile = $v.showActiveSectionTooltipOnMobile;
@@ -1358,7 +1358,7 @@ class SeatingChartConfigBuilder
       _holdOnSelectForGAs = $v.holdOnSelectForGAs;
       _showMinimap = $v.showMinimap;
       _showLegend = $v.showLegend;
-      _legendConfig = $v.legendConfig?.toBuilder();
+      _legend = $v.legend?.toBuilder();
       _showZoomOutButtonOnMobile = $v.showZoomOutButtonOnMobile;
       _loading = $v.loading;
       _colorScheme = $v.colorScheme;
@@ -1374,7 +1374,7 @@ class SeatingChartConfigBuilder
       _onObjectSelected = $v.onObjectSelected;
       _onObjectDeselected = $v.onObjectDeselected;
       _onObjectStatusChanged = $v.onObjectStatusChanged;
-      _onObjectBooked = $v.onObjectBooked;
+      _onSelectedObjectUnavailable = $v.onSelectedObjectUnavailable;
       _onSessionInitialized = $v.onSessionInitialized;
       _onHoldCallsInProgress = $v.onHoldCallsInProgress;
       _onHoldCallsComplete = $v.onHoldCallsComplete;
@@ -1425,7 +1425,7 @@ class SeatingChartConfigBuilder
             maxSelectedObjects: maxSelectedObjects,
             numberOfPlacesToSelect: numberOfPlacesToSelect,
             multiSelectEnabled: multiSelectEnabled,
-            objectsWithoutPricingSelectable: objectsWithoutPricingSelectable,
+            objectWithoutPricingSelectable: objectWithoutPricingSelectable,
             objectPopover: _objectPopover?.build(),
             popoverInfo: popoverInfo,
             showActiveSectionTooltipOnMobile: showActiveSectionTooltipOnMobile,
@@ -1450,7 +1450,7 @@ class SeatingChartConfigBuilder
             holdOnSelectForGAs: holdOnSelectForGAs,
             showMinimap: showMinimap,
             showLegend: showLegend,
-            legendConfig: _legendConfig?.build(),
+            legend: _legend?.build(),
             showZoomOutButtonOnMobile: showZoomOutButtonOnMobile,
             loading: loading,
             colorScheme: colorScheme,
@@ -1466,7 +1466,7 @@ class SeatingChartConfigBuilder
             onObjectSelected: onObjectSelected,
             onObjectDeselected: onObjectDeselected,
             onObjectStatusChanged: onObjectStatusChanged,
-            onObjectBooked: onObjectBooked,
+            onSelectedObjectUnavailable: onSelectedObjectUnavailable,
             onSessionInitialized: onSessionInitialized,
             onHoldCallsInProgress: onHoldCallsInProgress,
             onHoldCallsComplete: onHoldCallsComplete,
@@ -1492,8 +1492,8 @@ class SeatingChartConfigBuilder
         _$failedField = 'categoryFilter';
         _categoryFilter?.build();
 
-        _$failedField = 'legendConfig';
-        _legendConfig?.build();
+        _$failedField = 'legend';
+        _legend?.build();
 
         _$failedField = 'colors';
         _colors?.build();

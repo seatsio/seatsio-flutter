@@ -34,7 +34,7 @@ abstract class SeatingChartConfig implements Built<SeatingChartConfig, SeatingCh
 
   bool? get multiSelectEnabled;
 
-  bool? get objectsWithoutPricingSelectable;
+  bool? get objectWithoutPricingSelectable;
 
   // Popovers and Tooltips
   @BuiltValueField(wireName: 'objectPopover')
@@ -96,7 +96,7 @@ abstract class SeatingChartConfig implements Built<SeatingChartConfig, SeatingCh
 
   bool? get showLegend;
 
-  LegendConfig? get legendConfig;
+  LegendConfig? get legend;
 
   bool? get showZoomOutButtonOnMobile;
 
@@ -144,7 +144,7 @@ abstract class SeatingChartConfig implements Built<SeatingChartConfig, SeatingCh
   Function(SeatsioObject object)? get onObjectStatusChanged;
 
   @BuiltValueField(serialize: false)
-  Function(SeatsioObject object)? get onObjectBooked;
+  Function(SeatsioObject object)? get onSelectedObjectUnavailable;
 
   @BuiltValueField(serialize: false)
   Function(HoldToken object)? get onSessionInitialized;
@@ -223,7 +223,7 @@ abstract class SeatingChartConfig implements Built<SeatingChartConfig, SeatingCh
       if (maxSelectedObjects != null) "maxSelectedObjects": maxSelectedObjects!.toJson(),
       if (numberOfPlacesToSelect != null) "numberOfPlacesToSelect": numberOfPlacesToSelect,
       if (multiSelectEnabled != null) "multiSelectEnabled": multiSelectEnabled,
-      if (objectsWithoutPricingSelectable != null) "objectsWithoutPricingSelectable": objectsWithoutPricingSelectable,
+      if (objectWithoutPricingSelectable != null) "objectWithoutPricingSelectable": objectWithoutPricingSelectable,
       // popovers and tooltips
       if (objectPopover != null) "objectPopover": objectPopover!.toJson(),
       if (showActiveSectionTooltipOnMobile != null)
@@ -255,7 +255,7 @@ abstract class SeatingChartConfig implements Built<SeatingChartConfig, SeatingCh
       // UI customization
       if (showMinimap != null) "showMinimap": showMinimap,
       if (showLegend != null) "showLegend": showLegend,
-      if (legendConfig != null) "legendConfig": legendConfig!.toJson(),
+      if (legend != null) "legend": legend!.toJson(),
       if (showZoomOutButtonOnMobile != null) "showZoomOutButtonOnMobile": showZoomOutButtonOnMobile,
       if (loading != null) "loading": loading,
       // styling

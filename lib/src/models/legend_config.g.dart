@@ -10,7 +10,7 @@ class _$LegendConfig extends LegendConfig {
   @override
   final bool? hideNonSelectableCategories;
   @override
-  final bool? hideUnavailableLegendItems;
+  final bool? hideUnavailableLegendItem;
   @override
   final bool? hidePricing;
   @override
@@ -21,7 +21,7 @@ class _$LegendConfig extends LegendConfig {
 
   _$LegendConfig._(
       {this.hideNonSelectableCategories,
-      this.hideUnavailableLegendItems,
+      this.hideUnavailableLegendItem,
       this.hidePricing,
       this.hideCategoryName})
       : super._();
@@ -37,7 +37,7 @@ class _$LegendConfig extends LegendConfig {
     if (identical(other, this)) return true;
     return other is LegendConfig &&
         hideNonSelectableCategories == other.hideNonSelectableCategories &&
-        hideUnavailableLegendItems == other.hideUnavailableLegendItems &&
+        hideUnavailableLegendItem == other.hideUnavailableLegendItem &&
         hidePricing == other.hidePricing &&
         hideCategoryName == other.hideCategoryName;
   }
@@ -46,7 +46,7 @@ class _$LegendConfig extends LegendConfig {
   int get hashCode {
     var _$hash = 0;
     _$hash = $jc(_$hash, hideNonSelectableCategories.hashCode);
-    _$hash = $jc(_$hash, hideUnavailableLegendItems.hashCode);
+    _$hash = $jc(_$hash, hideUnavailableLegendItem.hashCode);
     _$hash = $jc(_$hash, hidePricing.hashCode);
     _$hash = $jc(_$hash, hideCategoryName.hashCode);
     _$hash = $jf(_$hash);
@@ -57,7 +57,7 @@ class _$LegendConfig extends LegendConfig {
   String toString() {
     return (newBuiltValueToStringHelper(r'LegendConfig')
           ..add('hideNonSelectableCategories', hideNonSelectableCategories)
-          ..add('hideUnavailableLegendItems', hideUnavailableLegendItems)
+          ..add('hideUnavailableLegendItem', hideUnavailableLegendItem)
           ..add('hidePricing', hidePricing)
           ..add('hideCategoryName', hideCategoryName))
         .toString();
@@ -73,10 +73,10 @@ class LegendConfigBuilder
   set hideNonSelectableCategories(bool? hideNonSelectableCategories) =>
       _$this._hideNonSelectableCategories = hideNonSelectableCategories;
 
-  bool? _hideUnavailableLegendItems;
-  bool? get hideUnavailableLegendItems => _$this._hideUnavailableLegendItems;
-  set hideUnavailableLegendItems(bool? hideUnavailableLegendItems) =>
-      _$this._hideUnavailableLegendItems = hideUnavailableLegendItems;
+  bool? _hideUnavailableLegendItem;
+  bool? get hideUnavailableLegendItem => _$this._hideUnavailableLegendItem;
+  set hideUnavailableLegendItem(bool? hideUnavailableLegendItem) =>
+      _$this._hideUnavailableLegendItem = hideUnavailableLegendItem;
 
   bool? _hidePricing;
   bool? get hidePricing => _$this._hidePricing;
@@ -95,7 +95,7 @@ class LegendConfigBuilder
     final $v = _$v;
     if ($v != null) {
       _hideNonSelectableCategories = $v.hideNonSelectableCategories;
-      _hideUnavailableLegendItems = $v.hideUnavailableLegendItems;
+      _hideUnavailableLegendItem = $v.hideUnavailableLegendItem;
       _hidePricing = $v.hidePricing;
       _hideCategoryName = $v.hideCategoryName;
       _$v = null;
@@ -120,7 +120,7 @@ class LegendConfigBuilder
     final _$result = _$v ??
         _$LegendConfig._(
           hideNonSelectableCategories: hideNonSelectableCategories,
-          hideUnavailableLegendItems: hideUnavailableLegendItems,
+          hideUnavailableLegendItem: hideUnavailableLegendItem,
           hidePricing: hidePricing,
           hideCategoryName: hideCategoryName,
         );

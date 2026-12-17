@@ -95,7 +95,7 @@ class _SeatsioWebViewState extends State<SeatsioWebView> {
       ..addJavaScriptChannel('onObjectSelectedJsChannel', onMessageReceived: onObjectSelected)
       ..addJavaScriptChannel('onObjectDeselectedJsChannel', onMessageReceived: onObjectDeselected)
       ..addJavaScriptChannel('onObjectStatusChangedJsChannel', onMessageReceived: onObjectStatusChanged)
-      ..addJavaScriptChannel('onObjectBookedJsChannel', onMessageReceived: onObjectBooked)
+      ..addJavaScriptChannel('onSelectedObjectUnavailableJsChannel', onMessageReceived: onSelectedObjectUnavailable)
       ..addJavaScriptChannel('onSessionInitializedJsChannel', onMessageReceived: onSessionInitialized)
       ..addJavaScriptChannel('onHoldCallsInProgressJsChannel', onMessageReceived: onHoldCallsInProgress)
       ..addJavaScriptChannel('onHoldCallsCompleteJsChannel', onMessageReceived: onHoldCallsComplete)
@@ -198,11 +198,11 @@ class _SeatsioWebViewState extends State<SeatsioWebView> {
     }
   }
 
-  void onObjectBooked(JavaScriptMessage message) {
-    if (widget._config.onObjectBooked != null) {
+  void onSelectedObjectUnavailable(JavaScriptMessage message) {
+    if (widget._config.onSelectedObjectUnavailable != null) {
       final Map<String, dynamic> data = jsonDecode(message.message);
       final SeatsioObject object = SeatsioObject.fromJson(data["object"]);
-      widget._config.onObjectBooked!(object);
+      widget._config.onSelectedObjectUnavailable!(object);
     }
   }
 
