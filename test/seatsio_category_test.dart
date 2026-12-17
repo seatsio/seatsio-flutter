@@ -1,0 +1,33 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:seatsio_flutter/seatsio_flutter.dart';
+
+void main() {
+  group('category key of an object', () {
+    test('can be text', () {
+      final object = SeatsioObject.fromJson({
+        'label': 'A-1',
+        'category': {'key': 'VIP'},
+      });
+
+      expect(object.category!.key, CategoryKey.fromString('VIP'));
+    });
+
+    test('can be a number', () {
+      final object = SeatsioObject.fromJson({
+        'label': 'A-1',
+        'category': {'key': 1},
+      });
+
+      expect(object.category!.key, CategoryKey.fromInt(1));
+    });
+
+    test('can be missing', () {
+      final object = SeatsioObject.fromJson({
+        'label': 'A-1',
+        'category': {'label': 'Balcony'},
+      });
+
+      expect(object.category!.key, isNull);
+    });
+  });
+}

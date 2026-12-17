@@ -1,7 +1,9 @@
+import 'category_key.dart';
+
 class SeatsioCategory {
   final bool? accessible;
   final String? color;
-  final int? key;
+  final CategoryKey? key;
   final String? label;
   final PricingInfo? pricing;
   final bool? hasSelectableObjects;
@@ -19,7 +21,7 @@ class SeatsioCategory {
     return SeatsioCategory(
       accessible: json['accessible'] as bool?,
       color: json['color'] as String?,
-      key: json['key'] as int?,
+      key: json['key'] != null ? CategoryKey.from(json['key']) : null,
       label: json['label'] as String?,
       pricing: json['pricing'] != null ? PricingInfo.fromJson(json['pricing']) : null,
       hasSelectableObjects: json['hasSelectableObjects'] as bool?,
