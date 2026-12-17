@@ -5,7 +5,7 @@ part 'legend_config.g.dart';
 abstract class LegendConfig implements Built<LegendConfig, LegendConfigBuilder> {
   bool? get hideNonSelectableCategories;
 
-  bool? get hideUnavailableLegendItems;
+  bool? get hideUnavailableLegendItem;
 
   bool? get hidePricing;
 
@@ -20,7 +20,7 @@ abstract class LegendConfig implements Built<LegendConfig, LegendConfigBuilder> 
   Map<String, dynamic> toJson() {
     return {
       if (hideNonSelectableCategories != null) 'hideNonSelectableCategories': hideNonSelectableCategories,
-      if (hideUnavailableLegendItems != null) 'hideUnavailableLegendItems': hideUnavailableLegendItems,
+      if (hideUnavailableLegendItem != null) 'hideUnavailableLegendItem': hideUnavailableLegendItem,
       if (hidePricing != null) 'hidePricing': hidePricing,
       if (hideCategoryName != null) 'hideCategoryName': hideCategoryName,
     };

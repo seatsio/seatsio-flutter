@@ -135,7 +135,7 @@ class LargeTheatreMaximal extends StatelessWidget {
             ..legendConfig.replace(LegendConfig((b) =>
             b
               ..hideNonSelectableCategories = true
-              ..hideUnavailableLegendItems = true
+              ..hideUnavailableLegendItem = true
               ..hidePricing = false
               ..hideCategoryName = true))
             ..onChartRendered = onChartRendered
