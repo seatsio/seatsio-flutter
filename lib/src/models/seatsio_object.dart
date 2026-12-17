@@ -39,6 +39,9 @@ class SeatsioObject {
   final String? areaType;
   final bool? labelShown;
 
+  // Table
+  final String? tableType;
+
   // Section
   final dynamic sectionCategory;
   final int? numberOfSelectableObjects;
@@ -81,6 +84,7 @@ class SeatsioObject {
       this.selectionPerTicketType,
       this.areaType,
       this.labelShown,
+      this.tableType,
       this.sectionCategory,
       this.numberOfSelectableObjects,
       this.numberOfSelectedObjects,
@@ -128,6 +132,7 @@ class SeatsioObject {
         selectionPerTicketType: json['selectionPerTicketType'],
         areaType: json['areaType'],
         labelShown: json['labelShown'],
+        tableType: json['tableType'],
         sectionCategory: json['sectionCategory'],
         numberOfSelectableObjects: json['numberOfSelectableObjects'],
         numberOfSelectedObjects: json['numberOfSelectedObjects'],

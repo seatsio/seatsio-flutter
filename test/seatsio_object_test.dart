@@ -31,4 +31,10 @@ void main() {
     expect(object.areaType, 'rectangle');
     expect(object.labelShown, false);
   });
+
+  test('exposes the table type of a table', () {
+    final object = SeatsioObject.fromJson({'tableType': 'round'});
+
+    expect(object.tableType, 'round');
+  });
 }
