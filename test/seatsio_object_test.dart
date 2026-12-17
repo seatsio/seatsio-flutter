@@ -24,4 +24,11 @@ void main() {
   test('has no price modifier when the object has none', () {
     expect(SeatsioObject.fromJson({'label': 'A-1'}).priceModifier, isNull);
   });
+
+  test('exposes the area type and label visibility of an area', () {
+    final object = SeatsioObject.fromJson({'areaType': 'rectangle', 'labelShown': false});
+
+    expect(object.areaType, 'rectangle');
+    expect(object.labelShown, false);
+  });
 }

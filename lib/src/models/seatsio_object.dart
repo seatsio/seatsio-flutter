@@ -36,6 +36,8 @@ class SeatsioObject {
   final int? numFree;
   final int? numSelected;
   final Map<String, dynamic>? selectionPerTicketType;
+  final String? areaType;
+  final bool? labelShown;
 
   // Section
   final dynamic sectionCategory;
@@ -77,6 +79,8 @@ class SeatsioObject {
       this.numFree,
       this.numSelected,
       this.selectionPerTicketType,
+      this.areaType,
+      this.labelShown,
       this.sectionCategory,
       this.numberOfSelectableObjects,
       this.numberOfSelectedObjects,
@@ -122,6 +126,8 @@ class SeatsioObject {
         numFree: json['numFree'],
         numSelected: json['numSelected'],
         selectionPerTicketType: json['selectionPerTicketType'],
+        areaType: json['areaType'],
+        labelShown: json['labelShown'],
         sectionCategory: json['sectionCategory'],
         numberOfSelectableObjects: json['numberOfSelectableObjects'],
         numberOfSelectedObjects: json['numberOfSelectedObjects'],
