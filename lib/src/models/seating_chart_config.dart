@@ -34,7 +34,7 @@ abstract class SeatingChartConfig implements Built<SeatingChartConfig, SeatingCh
 
   bool? get multiSelectEnabled;
 
-  bool? get objectsWithoutPricingSelectable;
+  bool? get objectWithoutPricingSelectable;
 
   // Popovers and Tooltips
   @BuiltValueField(wireName: 'objectPopover')
@@ -223,7 +223,7 @@ abstract class SeatingChartConfig implements Built<SeatingChartConfig, SeatingCh
       if (maxSelectedObjects != null) "maxSelectedObjects": maxSelectedObjects!.toJson(),
       if (numberOfPlacesToSelect != null) "numberOfPlacesToSelect": numberOfPlacesToSelect,
       if (multiSelectEnabled != null) "multiSelectEnabled": multiSelectEnabled,
-      if (objectsWithoutPricingSelectable != null) "objectsWithoutPricingSelectable": objectsWithoutPricingSelectable,
+      if (objectWithoutPricingSelectable != null) "objectWithoutPricingSelectable": objectWithoutPricingSelectable,
       // popovers and tooltips
       if (objectPopover != null) "objectPopover": objectPopover!.toJson(),
       if (showActiveSectionTooltipOnMobile != null)

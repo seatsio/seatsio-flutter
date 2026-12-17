@@ -114,10 +114,10 @@ class _$SeatingChartConfigSerializer
         ..add(
             serializers.serialize(value, specifiedType: const FullType(bool)));
     }
-    value = object.objectsWithoutPricingSelectable;
+    value = object.objectWithoutPricingSelectable;
     if (value != null) {
       result
-        ..add('objectsWithoutPricingSelectable')
+        ..add('objectWithoutPricingSelectable')
         ..add(
             serializers.serialize(value, specifiedType: const FullType(bool)));
     }
@@ -379,9 +379,9 @@ class _$SeatingChartConfigSerializer
           result.multiSelectEnabled = serializers.deserialize(value,
               specifiedType: const FullType(bool)) as bool?;
           break;
-        case 'objectsWithoutPricingSelectable':
-          result.objectsWithoutPricingSelectable = serializers
-              .deserialize(value, specifiedType: const FullType(bool)) as bool?;
+        case 'objectWithoutPricingSelectable':
+          result.objectWithoutPricingSelectable = serializers.deserialize(value,
+              specifiedType: const FullType(bool)) as bool?;
           break;
         case 'objectPopover':
           result.objectPopover.replace(serializers.deserialize(value,
@@ -536,7 +536,7 @@ class _$SeatingChartConfig extends SeatingChartConfig {
   @override
   final bool? multiSelectEnabled;
   @override
-  final bool? objectsWithoutPricingSelectable;
+  final bool? objectWithoutPricingSelectable;
   @override
   final ObjectPopover? objectPopover;
   @override
@@ -670,7 +670,7 @@ class _$SeatingChartConfig extends SeatingChartConfig {
       this.maxSelectedObjects,
       this.numberOfPlacesToSelect,
       this.multiSelectEnabled,
-      this.objectsWithoutPricingSelectable,
+      this.objectWithoutPricingSelectable,
       this.objectPopover,
       this.popoverInfo,
       this.showActiveSectionTooltipOnMobile,
@@ -750,8 +750,8 @@ class _$SeatingChartConfig extends SeatingChartConfig {
         maxSelectedObjects == other.maxSelectedObjects &&
         numberOfPlacesToSelect == other.numberOfPlacesToSelect &&
         multiSelectEnabled == other.multiSelectEnabled &&
-        objectsWithoutPricingSelectable ==
-            other.objectsWithoutPricingSelectable &&
+        objectWithoutPricingSelectable ==
+            other.objectWithoutPricingSelectable &&
         objectPopover == other.objectPopover &&
         popoverInfo == other.popoverInfo &&
         showActiveSectionTooltipOnMobile ==
@@ -823,7 +823,7 @@ class _$SeatingChartConfig extends SeatingChartConfig {
     _$hash = $jc(_$hash, maxSelectedObjects.hashCode);
     _$hash = $jc(_$hash, numberOfPlacesToSelect.hashCode);
     _$hash = $jc(_$hash, multiSelectEnabled.hashCode);
-    _$hash = $jc(_$hash, objectsWithoutPricingSelectable.hashCode);
+    _$hash = $jc(_$hash, objectWithoutPricingSelectable.hashCode);
     _$hash = $jc(_$hash, objectPopover.hashCode);
     _$hash = $jc(_$hash, popoverInfo.hashCode);
     _$hash = $jc(_$hash, showActiveSectionTooltipOnMobile.hashCode);
@@ -896,8 +896,8 @@ class _$SeatingChartConfig extends SeatingChartConfig {
           ..add('maxSelectedObjects', maxSelectedObjects)
           ..add('numberOfPlacesToSelect', numberOfPlacesToSelect)
           ..add('multiSelectEnabled', multiSelectEnabled)
-          ..add('objectsWithoutPricingSelectable',
-              objectsWithoutPricingSelectable)
+          ..add(
+              'objectWithoutPricingSelectable', objectWithoutPricingSelectable)
           ..add('objectPopover', objectPopover)
           ..add('popoverInfo', popoverInfo)
           ..add('showActiveSectionTooltipOnMobile',
@@ -1019,11 +1019,11 @@ class SeatingChartConfigBuilder
   set multiSelectEnabled(bool? multiSelectEnabled) =>
       _$this._multiSelectEnabled = multiSelectEnabled;
 
-  bool? _objectsWithoutPricingSelectable;
-  bool? get objectsWithoutPricingSelectable =>
-      _$this._objectsWithoutPricingSelectable;
-  set objectsWithoutPricingSelectable(bool? objectsWithoutPricingSelectable) =>
-      _$this._objectsWithoutPricingSelectable = objectsWithoutPricingSelectable;
+  bool? _objectWithoutPricingSelectable;
+  bool? get objectWithoutPricingSelectable =>
+      _$this._objectWithoutPricingSelectable;
+  set objectWithoutPricingSelectable(bool? objectWithoutPricingSelectable) =>
+      _$this._objectWithoutPricingSelectable = objectWithoutPricingSelectable;
 
   ObjectPopoverBuilder? _objectPopover;
   ObjectPopoverBuilder get objectPopover =>
@@ -1334,7 +1334,7 @@ class SeatingChartConfigBuilder
       _maxSelectedObjects = $v.maxSelectedObjects;
       _numberOfPlacesToSelect = $v.numberOfPlacesToSelect;
       _multiSelectEnabled = $v.multiSelectEnabled;
-      _objectsWithoutPricingSelectable = $v.objectsWithoutPricingSelectable;
+      _objectWithoutPricingSelectable = $v.objectWithoutPricingSelectable;
       _objectPopover = $v.objectPopover?.toBuilder();
       _popoverInfo = $v.popoverInfo;
       _showActiveSectionTooltipOnMobile = $v.showActiveSectionTooltipOnMobile;
@@ -1425,7 +1425,7 @@ class SeatingChartConfigBuilder
             maxSelectedObjects: maxSelectedObjects,
             numberOfPlacesToSelect: numberOfPlacesToSelect,
             multiSelectEnabled: multiSelectEnabled,
-            objectsWithoutPricingSelectable: objectsWithoutPricingSelectable,
+            objectWithoutPricingSelectable: objectWithoutPricingSelectable,
             objectPopover: _objectPopover?.build(),
             popoverInfo: popoverInfo,
             showActiveSectionTooltipOnMobile: showActiveSectionTooltipOnMobile,
