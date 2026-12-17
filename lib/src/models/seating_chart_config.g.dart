@@ -618,7 +618,7 @@ class _$SeatingChartConfig extends SeatingChartConfig {
   @override
   final Function(SeatsioObject object)? onObjectStatusChanged;
   @override
-  final Function(SeatsioObject object)? onObjectBooked;
+  final Function(SeatsioObject object)? onSelectedObjectUnavailable;
   @override
   final Function(HoldToken object)? onSessionInitialized;
   @override
@@ -710,7 +710,7 @@ class _$SeatingChartConfig extends SeatingChartConfig {
       this.onObjectSelected,
       this.onObjectDeselected,
       this.onObjectStatusChanged,
-      this.onObjectBooked,
+      this.onSelectedObjectUnavailable,
       this.onSessionInitialized,
       this.onHoldCallsInProgress,
       this.onHoldCallsComplete,
@@ -792,7 +792,7 @@ class _$SeatingChartConfig extends SeatingChartConfig {
         onObjectSelected == other.onObjectSelected &&
         onObjectDeselected == other.onObjectDeselected &&
         onObjectStatusChanged == other.onObjectStatusChanged &&
-        onObjectBooked == other.onObjectBooked &&
+        onSelectedObjectUnavailable == other.onSelectedObjectUnavailable &&
         onSessionInitialized == other.onSessionInitialized &&
         onHoldCallsInProgress == other.onHoldCallsInProgress &&
         onHoldCallsComplete == other.onHoldCallsComplete &&
@@ -863,7 +863,7 @@ class _$SeatingChartConfig extends SeatingChartConfig {
     _$hash = $jc(_$hash, onObjectSelected.hashCode);
     _$hash = $jc(_$hash, onObjectDeselected.hashCode);
     _$hash = $jc(_$hash, onObjectStatusChanged.hashCode);
-    _$hash = $jc(_$hash, onObjectBooked.hashCode);
+    _$hash = $jc(_$hash, onSelectedObjectUnavailable.hashCode);
     _$hash = $jc(_$hash, onSessionInitialized.hashCode);
     _$hash = $jc(_$hash, onHoldCallsInProgress.hashCode);
     _$hash = $jc(_$hash, onHoldCallsComplete.hashCode);
@@ -938,7 +938,7 @@ class _$SeatingChartConfig extends SeatingChartConfig {
           ..add('onObjectSelected', onObjectSelected)
           ..add('onObjectDeselected', onObjectDeselected)
           ..add('onObjectStatusChanged', onObjectStatusChanged)
-          ..add('onObjectBooked', onObjectBooked)
+          ..add('onSelectedObjectUnavailable', onSelectedObjectUnavailable)
           ..add('onSessionInitialized', onSessionInitialized)
           ..add('onHoldCallsInProgress', onHoldCallsInProgress)
           ..add('onHoldCallsComplete', onHoldCallsComplete)
@@ -1222,10 +1222,12 @@ class SeatingChartConfigBuilder
           Function(SeatsioObject object)? onObjectStatusChanged) =>
       _$this._onObjectStatusChanged = onObjectStatusChanged;
 
-  Function(SeatsioObject object)? _onObjectBooked;
-  Function(SeatsioObject object)? get onObjectBooked => _$this._onObjectBooked;
-  set onObjectBooked(Function(SeatsioObject object)? onObjectBooked) =>
-      _$this._onObjectBooked = onObjectBooked;
+  Function(SeatsioObject object)? _onSelectedObjectUnavailable;
+  Function(SeatsioObject object)? get onSelectedObjectUnavailable =>
+      _$this._onSelectedObjectUnavailable;
+  set onSelectedObjectUnavailable(
+          Function(SeatsioObject object)? onSelectedObjectUnavailable) =>
+      _$this._onSelectedObjectUnavailable = onSelectedObjectUnavailable;
 
   Function(HoldToken object)? _onSessionInitialized;
   Function(HoldToken object)? get onSessionInitialized =>
@@ -1372,7 +1374,7 @@ class SeatingChartConfigBuilder
       _onObjectSelected = $v.onObjectSelected;
       _onObjectDeselected = $v.onObjectDeselected;
       _onObjectStatusChanged = $v.onObjectStatusChanged;
-      _onObjectBooked = $v.onObjectBooked;
+      _onSelectedObjectUnavailable = $v.onSelectedObjectUnavailable;
       _onSessionInitialized = $v.onSessionInitialized;
       _onHoldCallsInProgress = $v.onHoldCallsInProgress;
       _onHoldCallsComplete = $v.onHoldCallsComplete;
@@ -1464,7 +1466,7 @@ class SeatingChartConfigBuilder
             onObjectSelected: onObjectSelected,
             onObjectDeselected: onObjectDeselected,
             onObjectStatusChanged: onObjectStatusChanged,
-            onObjectBooked: onObjectBooked,
+            onSelectedObjectUnavailable: onSelectedObjectUnavailable,
             onSessionInitialized: onSessionInitialized,
             onHoldCallsInProgress: onHoldCallsInProgress,
             onHoldCallsComplete: onHoldCallsComplete,

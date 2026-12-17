@@ -144,7 +144,7 @@ abstract class SeatingChartConfig implements Built<SeatingChartConfig, SeatingCh
   Function(SeatsioObject object)? get onObjectStatusChanged;
 
   @BuiltValueField(serialize: false)
-  Function(SeatsioObject object)? get onObjectBooked;
+  Function(SeatsioObject object)? get onSelectedObjectUnavailable;
 
   @BuiltValueField(serialize: false)
   Function(HoldToken object)? get onSessionInitialized;

@@ -52,7 +52,7 @@ class LargeTheatreMaximal extends StatelessWidget {
     final onObjectDeselected = (SeatsioObject object, SelectedTicketType? deselectedTicketType) =>
         print("object deselected - ${object.label} - ${deselectedTicketType?.price}");
     final onObjectStatusChanged = (SeatsioObject object) => print("object status changed - ${object.label}");
-    final onObjectBooked = (SeatsioObject object) => print("object booked - ${object.label}");
+    final onSelectedObjectUnavailable = (SeatsioObject object) => print("selected object unavailable - ${object.label}");
     final onSessionInitialized =
         (HoldToken token) => print("session initialized - ${token.token} - ${token.expiresAt}");
     final onHoldCallsInProgress = () => print("hold calls in progress");
@@ -145,7 +145,7 @@ class LargeTheatreMaximal extends StatelessWidget {
             ..onObjectSelected = onObjectSelected
             ..onObjectDeselected = onObjectDeselected
             ..onObjectStatusChanged = onObjectStatusChanged
-            ..onObjectBooked = onObjectBooked
+            ..onSelectedObjectUnavailable = onSelectedObjectUnavailable
             ..onSessionInitialized = onSessionInitialized
             ..onHoldCallsInProgress = onHoldCallsInProgress
             ..onHoldCallsComplete = onHoldCallsComplete

@@ -102,10 +102,10 @@ class SeatsioJsBridge {
       """);
     }
 
-    if (chartConfig.onObjectBooked != null) {
+    if (chartConfig.onSelectedObjectUnavailable != null) {
       callbacks.add("""
-        "onObjectBooked": (object) => {
-          window.onObjectBookedJsChannel.postMessage(JSON.stringify({
+        "onSelectedObjectUnavailable": (object) => {
+          window.onSelectedObjectUnavailableJsChannel.postMessage(JSON.stringify({
             object: object
           }));
         }
