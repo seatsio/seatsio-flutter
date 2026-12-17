@@ -37,4 +37,19 @@ void main() {
 
     expect(object.tableType, 'round');
   });
+
+  final seatFlags = <String, bool? Function(SeatsioObject)>{
+    'plusSize': (seat) => seat.plusSize,
+    'hearingImpaired': (seat) => seat.hearingImpaired,
+    'signLanguageInterpretation': (seat) => seat.signLanguageInterpretation,
+    'cartServices': (seat) => seat.cartServices,
+    'limitedLegroom': (seat) => seat.limitedLegroom,
+    'aisleSeat': (seat) => seat.aisleSeat,
+  };
+
+  seatFlags.forEach((name, readFlag) {
+    test('exposes $name of a seat', () {
+      expect(readFlag(SeatsioObject.fromJson({name: true})), true);
+    });
+  });
 }

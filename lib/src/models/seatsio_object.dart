@@ -10,6 +10,12 @@ class SeatsioObject {
   final bool? liftUpArmrests;
   final bool? companionSeat;
   final bool? semiAmbulatorySeat;
+  final bool? plusSize;
+  final bool? hearingImpaired;
+  final bool? signLanguageInterpretation;
+  final bool? cartServices;
+  final bool? limitedLegroom;
+  final bool? aisleSeat;
   final WheelchairSpaceType? wheelchairSpaceType;
   final SeatsioCategory? category;
   final bool? forSale;
@@ -59,6 +65,12 @@ class SeatsioObject {
       this.liftUpArmrests,
       this.companionSeat,
       this.semiAmbulatorySeat,
+      this.plusSize,
+      this.hearingImpaired,
+      this.signLanguageInterpretation,
+      this.cartServices,
+      this.limitedLegroom,
+      this.aisleSeat,
       this.wheelchairSpaceType,
       this.category,
       this.forSale,
@@ -103,6 +115,12 @@ class SeatsioObject {
         liftUpArmrests: json['liftUpArmrests'],
         companionSeat: json['companionSeat'],
         semiAmbulatorySeat: json['semiAmbulatorySeat'],
+        plusSize: json['plusSize'],
+        hearingImpaired: json['hearingImpaired'],
+        signLanguageInterpretation: json['signLanguageInterpretation'],
+        cartServices: json['cartServices'],
+        limitedLegroom: json['limitedLegroom'],
+        aisleSeat: json['aisleSeat'],
         wheelchairSpaceType: WheelchairSpaceType.fromJson(json['wheelchairSpaceType']),
         category: json['category'] != null
             ? SeatsioCategory.fromJson(json['category'])
