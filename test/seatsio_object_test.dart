@@ -26,16 +26,16 @@ void main() {
   });
 
   test('exposes the area type and label visibility of an area', () {
-    final object = SeatsioObject.fromJson({'areaType': 'rectangle', 'labelShown': false});
+    final object = SeatsioObject.fromJson({'areaType': 'variableOccupancy', 'labelShown': false});
 
-    expect(object.areaType, 'rectangle');
+    expect(object.areaType, 'variableOccupancy');
     expect(object.labelShown, false);
   });
 
   test('exposes the table type of a table', () {
-    final object = SeatsioObject.fromJson({'tableType': 'round'});
+    final object = SeatsioObject.fromJson({'tableType': 'bookByTable'});
 
-    expect(object.tableType, 'round');
+    expect(object.tableType, 'bookByTable');
   });
 
   final seatFlags = <String, bool? Function(SeatsioObject)>{
