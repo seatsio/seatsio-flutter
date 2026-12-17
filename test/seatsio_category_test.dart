@@ -30,4 +30,9 @@ void main() {
       expect(object.category!.key, isNull);
     });
   });
+
+  test('a category writes its key to JSON as a number or text', () {
+    expect(SeatsioCategory(key: CategoryKey.fromInt(1)).toJson(), {'key': 1});
+    expect(SeatsioCategory(key: CategoryKey.fromString('VIP')).toJson(), {'key': 'VIP'});
+  });
 }

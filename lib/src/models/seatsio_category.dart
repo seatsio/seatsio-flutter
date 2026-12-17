@@ -1,3 +1,6 @@
+import 'package:built_value/serializer.dart';
+
+import '../util/serializers.dart';
 import 'category_key.dart';
 
 class SeatsioCategory {
@@ -32,7 +35,7 @@ class SeatsioCategory {
     return {
       if (accessible != null) 'accessible': accessible,
       if (color != null) 'color': color,
-      if (key != null) 'key': key,
+      if (key != null) 'key': serializers.serialize(key, specifiedType: const FullType(CategoryKey)),
       if (label != null) 'label': label,
       if (pricing != null) 'pricing': pricing!.toJson(),
       if (hasSelectableObjects != null) 'hasSelectableObjects': hasSelectableObjects,
