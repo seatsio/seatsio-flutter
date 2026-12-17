@@ -25,6 +25,7 @@ class SeatsioObject {
   final int? seasonStatusOverriddenQuantity;
   final String? displayObjectType;
   final dynamic pricing;
+  final PriceModifier? priceModifier;
   final dynamic parent;
   final String? viewFromSeatUrl;
   final String? resaleListingId;
@@ -68,6 +69,7 @@ class SeatsioObject {
       this.seasonStatusOverriddenQuantity,
       this.displayObjectType,
       this.pricing,
+      this.priceModifier,
       this.parent,
       this.viewFromSeatUrl,
       this.capacity,
@@ -110,6 +112,9 @@ class SeatsioObject {
         seasonStatusOverriddenQuantity: json['seasonStatusOverriddenQuantity'],
         displayObjectType: json['displayObjectType'],
         pricing: json['pricing'],
+        priceModifier: json['priceModifier'] != null
+            ? PriceModifier.fromJson(json['priceModifier'])
+            : null,
         parent: json['parent'],
         viewFromSeatUrl: json['viewFromSeatUrl'],
         capacity: json['capacity'],

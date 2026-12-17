@@ -8,4 +8,20 @@ void main() {
     expect(object.floor, 'Ground floor');
     expect(object.zone, 'Finish line');
   });
+
+  test('exposes the price modifier of an object', () {
+    final object = SeatsioObject.fromJson({
+      'priceModifier': {'key': 'aisle', 'name': 'Aisle seats', 'color': '#ff0000'},
+    });
+
+    final PriceModifier? priceModifier = object.priceModifier;
+
+    expect(priceModifier?.key, 'aisle');
+    expect(priceModifier?.name, 'Aisle seats');
+    expect(priceModifier?.color, '#ff0000');
+  });
+
+  test('has no price modifier when the object has none', () {
+    expect(SeatsioObject.fromJson({'label': 'A-1'}).priceModifier, isNull);
+  });
 }
