@@ -40,4 +40,9 @@ void main() {
     expect(Price.forCategory(category: CategoryKey.fromInt(1), price: 10).toJson(), {'category': 1, 'price': 10});
     expect(Price.forCategory(category: CategoryKey.fromString('VIP'), price: 10).toJson(), {'category': 'VIP', 'price': 10});
   });
+
+  test('a category key converts to plain text', () {
+    expect(CategoryKey.fromInt(1).toString(), '1');
+    expect(CategoryKey.fromString('VIP').toString(), 'VIP');
+  });
 }

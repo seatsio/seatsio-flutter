@@ -46,5 +46,8 @@ abstract class CategoryKey implements Built<CategoryKey, CategoryKeyBuilder> {
     }
   }
 
+  @override
+  String toString() => value;
+
   static Serializer<CategoryKey> get serializer => _$categoryKeySerializer;
 }
