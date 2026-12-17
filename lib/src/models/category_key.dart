@@ -12,7 +12,8 @@ class CategoryKeySerializer implements PrimitiveSerializer<CategoryKey> {
   @override
   Object serialize(Serializers serializers, CategoryKey object, {FullType specifiedType = FullType.unspecified}) {
     final value = object.value;
-    return int.tryParse(value) ?? value; // ✅ Convert "1" to 1, but "VIP" stays "VIP"
+    final number = int.tryParse(value);
+    return number != null && number.toString() == value ? number : value;
   }
 
   @override
